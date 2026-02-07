@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Date Proposal 💌</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 350px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .yes {
+      background: #22c55e;
+      color: white;
+    }
+    .no {
+      background: #ef4444;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="content">
+  <h2> Lemme take you out Saturday the 7th, Girl 💕</h2>
+  <button class="yes" onclick="yesClicked()">Yes</button>
+  <button class="no" onclick="noClicked()">No</button>
+</div>
+
+<script>
+  function noClicked() {
+    document.getElementById("content").innerHTML = `
+      <h2>That's fucked up dude</h2>
+      <p>Try again</p>
+      <button class="yes" onclick="yesClicked()">Yes</button>
+      <button class="no" onclick="noAgain()">No</button>
+    `;
+  }
+
+  function noAgain() {
+    document.getElementById("content").innerHTML = `
+      <h2>Stop it</h2>
+      <p>Please</p>
+      <button class="yes" onclick="yesClicked()">Yes! I would love to go on a date with the hottest man alive</button>
+    `;
+  }
+
+  function yesClicked() {
+    document.getElementById("content").innerHTML = `
+      <h2>YAY 🥹✨</h2>
+      <p>Now pick the vibe:</p>
+      <button class="yes" onclick="dateType('Coffee & walk ☕')">Coffee & Walk</button>
+      <button class="yes" onclick="dateType('Dinner & Drinks')">Dinner</button>
+      <button class="yes" onclick="dateType('Surprise me 😏')">Surprise Me</button>
+    `;
+  }
+
+  function dateType(choice) {
+    document.getElementById("content").innerHTML = `
+      <h2>${choice}</h2>
+      <p>It’s a date 💖</p>
+      <p>Saturday the 7th — see you then 😌</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
